@@ -1,0 +1,41 @@
+import { BrowserProvider, JsonRpcSigner } from 'ethers';
+import { useMemo } from 'react';
+import type { Account, Chain, Client, Transport } from 'viem';
+import { type Config, useConnectorClient } from 'wagmi';
+
+export const clientToSigner = (client: Client<Transport, Chain, Account>) => {
+  const { account, chain, transport } = client;
+  if (!chain) return null;
+  const network = {
+    chainId: chain.id,
+    name: chain.name,
+    ensAddress: chain.contracts?.ensRegistry?.address,
+  } as any;
+  const provider = new BrowserProvider(transport as any, network);
+  const signer = new JsonRpcSigner(provider, account.address);
+  return signer;
+};
+
+export const clientToProvider = (client: Client<Transport, Chain, Account>) => {
+  const { chain, transport } = client;
+  if (!chain) return null;
+  const network = {
+    chainId: chain.id,
+    name: chain.name,
+    ensAddress: chain.contracts?.ensRegistry?.address,
+  } as any;
+  const provider = new BrowserProvider(transport as any, network);
+  return provider;
+};
+
+export const useEthersSigner = ({ chainId }: { chainId?: number } = {}) => {
+  const { data: client } = useConnectorClient<Config>({ chainId });
+  return useMemo(() => (client ? clientToSigner(client) : undefined), [client]);
+};
+
+export const useEthersProvider = ({ chainId }: { chainId?: number } = {}) => {
+  const { data: client } = useConnectorClient<Config>({ chainId });
+  return useMemo(() => (client ? clientToProvider(client) : undefined), [client]);
+};
+
+
