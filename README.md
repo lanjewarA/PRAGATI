@@ -1,3 +1,29 @@
+# PRAGATI
+
+**PRAGATI** is a decentralized application (DApp) designed to streamline and secure the college placement process. It bridges the gap between Students, Faculty, and Placement Officers using blockchain technology for transparency and trust.
+
+## 🚀 Key Features
+
+*   **Role-Based Dashboards**: Tailored interfaces for distinct user roles:
+    *   **Students**: View placement drives, apply for jobs, and manage their profiles.
+    *   **Faculty**: Monitor student progress and verify academic records.
+    *   **Placement Officers**: Manage company drives, track applications, and oversee the placement lifecycle.
+    *   **Super Admin**: High-level administrative controls.
+*   **Web3 Integration**: Leveraging blockchain for secure data handling.
+    *   **Smart Contracts**: For automated and trustless verification.
+    *   **Decentralized Storage**: Uses **IPFS/Filecoin (Lighthouse)** for storing critical documents like certificates and resumes tamper-proof.
+*   **Secure Authentication**: Powered by **Supabase** for robust user management.
+
+## 🛠️ Tech Stack
+
+*   **Frontend**: React.js, Tailwind CSS
+*   **Blockchain**: Ethers.js, Wagmi, Viem
+*   **Storage**: Lighthouse (IPFS/Filecoin), Web3.Storage
+*   **Backend/Auth**: Supabase
+*   **State Management**: React Query
+
+---
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
